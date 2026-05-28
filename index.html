@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volaria's IELTS 8.0 Reading Mastery</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #d35400;
+            --correct-color: #27ae60;
+            --wrong-color: #c0392b;
+            --bg-color: #f8f9fa;
+        }
+        body { 
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; 
+            background-color: #e9ecef; 
+            margin: 0; 
+            padding: 20px; 
+            color: #333; 
+            line-height: 1.6;
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+        h1 { 
+            color: var(--primary-color); 
+            text-align: center; 
+            border-bottom: 3px solid var(--accent-color); 
+            padding-bottom: 15px; 
+            margin-bottom: 10px;
+        }
+        .intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+        .passage-container {
+            margin-bottom: 50px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .passage-header {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 15px 20px;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        .passage-level {
+            font-size: 14px;
+            background: var(--accent-color);
+            padding: 3px 10px;
+            border-radius: 20px;
+            vertical-align: middle;
+        }
+        .passage-text {
+            padding: 25px;
+            background: var(--bg-color);
+            font-size: 16px;
+            text-align: justify;
+            border-bottom: 2px solid #dee2e6;
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+        }
+        .questions-area {
+            padding: 25px;
+        }
+        .question-block {
+            margin-bottom: 30px;
+            background: #fff;
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 15px;
+            color: #2980b9;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            padding: 15px;
+            border: 2px solid #ced4da;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fff;
+        }
+        .option:hover {
+            border-color: #3498db;
+            background: #f1f9ff;
+        }
+        .option.correct {
+            border-color: var(--correct-color);
+            background: #e8f8f5;
+            color: var(--correct-color);
+            font-weight: bold;
+        }
+        .option.wrong {
+            border-color: var(--wrong-color);
+            background: #fdedec;
+            color: var(--wrong-color);
+        }
+        .option.disabled {
+            pointer-events: none;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+            font-size: 15px;
+            background: #f8f9fa;
+            border-left: 5px solid #ccc;
+        }
+        .highlight {
+            background-color: #ffeaa7;
+            font-weight: bold;
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 雅思 8.0+ 閱讀實戰：從定位到破解</h1>
+        <div class="intro">
+            Volaria，請將這 5 篇文章視為一次迷你模擬考。仔細閱讀題目，利用意群預判尋找文中的替換點。
+        </div>
+        <div id="app"></div>
+    </div>
+
+    <script>
+        const passages = [
+            {
+                id: 1,
+                title: "Passage 1: Corvid Intelligence",
+                level: "難度：熱身 (Short)",
+                text: "For decades, scientists believed that only humans and some closely related primates were capable of fabricating implements to acquire sustenance. However, recent observations of New Caledonian crows have entirely dismantled this assumption. These remarkable avians have been documented meticulously shaping twigs and leaves to extract grubs from decaying wood. They do not merely use existing objects; they intentionally alter the environment to suit their foraging needs.",
+                questions: [
+                    {
+                        q: "Q1. The writer points out that New Caledonian crows are capable of...",
+                        options: [
+                            "A. communicating with other primates to find food.",
+                            "B. manufacturing tools to obtain food.",
+                            "C. destroying decaying wood to build nests."
+                        ],
+                        answer: 1,
+                        explanation: "✅ <b>正確！【詞性與意群替換】</b><br>題目：<b>manufacturing tools to obtain food</b><br>文章：<b>fabricating implements to acquire sustenance</b><br>解析：典型的 8 分替換詞彙。fabricate = manufacture/make (製造)；implements = tools (工具)；acquire sustenance = obtain food (獲取食物)。"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Passage 2: The Maya Water Purification",
+                level: "難度：熱身 (Short)",
+                text: "The ancient Maya city of Tikal, located in modern-day Guatemala, faced significant challenges regarding clean drinking water due to periodic droughts and contaminated reservoirs. Surprisingly, archaeological excavations revealed that the Maya engineered a sophisticated filtration system. They transported crystalline quartz and zeolite—minerals naturally found miles away—to line their reservoirs. This combination effectively removed harmful microbes and heavy metals from the water.",
+                questions: [
+                    {
+                        q: "Q1. How did the Maya ensure their water was safe to drink?",
+                        options: [
+                            "A. By boiling the water during periodic droughts.",
+                            "B. By utilizing specific natural minerals for purification.",
+                            "C. By building new reservoirs miles away from the city."
+                        ],
+                        answer: 1,
+                        explanation: "✅ <b>正確！【上下義轉換 Hypernyms】</b><br>題目：<b>specific natural minerals for purification</b> (特定天然礦物用於淨化)<br>文章：<b>crystalline quartz and zeolite... removed harmful microbes</b> (石英和沸石...去除有害微生物)<br>解析：文章給出具體的「石英和沸石」(下義詞)，題目將其概括為「特定天然礦物」(上義詞)。purification 被具體化為 removed harmful microbes。"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Passage 3: The Hawthorne Effect",
+                level: "難度：中階實戰 (Medium)",
+                text: "In the 1920s, a series of experiments was conducted at the Hawthorne Works near Chicago to determine if changes in lighting would improve worker productivity. Initially, productivity surged when lighting was increased. Bafflingly, however, productivity also spiked when lighting was severely reduced. It was later concluded that the original hypothesis was fundamentally flawed. The workers were not reacting to the physical alterations in their environment; rather, their increased output was a psychological response to the fact that they were being observed by the researchers. This phenomenon highlights the difficulty of isolating variables in human-centered studies.",
+                questions: [
+                    {
+                        q: "Q1. What was the researchers' erroneous initial assumption?",
+                        options: [
+                            "A. That environmental modifications would directly dictate work efficiency.",
+                            "B. That workers disliked being observed by management.",
+                            "C. That reducing the lighting would inevitably lower productivity."
+                        ],
+                        answer: 0,
+                        explanation: "✅ <b>正確！【正反義與意群綜合】</b><br>題目：<b>erroneous initial assumption</b> (錯誤的初步假設) -> 對應文章：<b>original hypothesis was fundamentally flawed</b><br>題目：<b>environmental modifications... dictate work efficiency</b> (環境修改決定工作效率) -> 對應文章：<b>changes in lighting would improve worker productivity</b>。<br>選項 C 只是實驗過程中的一個意外發現，不是他們的「初步假設」。"
+                    },
+                    {
+                        q: "Q2. The true reason for the increased output was...",
+                        options: [
+                            "A. the physical improvement of the Hawthorne Works facility.",
+                            "B. the conscious awareness of being monitored.",
+                            "C. the introduction of human-centered study techniques."
+                        ],
+                        answer: 1,
+                        explanation: "✅ <b>正確！【詞性與句法轉換】</b><br>題目：<b>awareness of being monitored</b> (意識到被監控)<br>文章：<b>a psychological response to the fact that they were being observed</b> (對被觀察這一事實的心理反應)<br>解析：monitored 是 observed 的同義詞。'awareness' 將文章的從句 'the fact that...' 進行了完美的概括替換。"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Passage 4: Epigenetics and Generational Trauma",
+                level: "難度：雅思真題級別 (Long)",
+                text: "For the majority of the 20th century, the prevailing consensus in genetics was strictly Mendelian: traits were passed down exclusively through the immutable code of DNA. Environmental factors experienced by parents—such as famine, stress, or exposure to toxins—were deemed biologically irrelevant to their offspring's genetic inheritance. However, the burgeoning field of epigenetics has radically disrupted this paradigm. Epigenetics focuses on chemical tags, such as methyl groups, that attach to DNA and determine whether a specific gene is expressed or silenced, without altering the underlying sequence of base pairs.<br><br>A landmark epidemiological study examining the descendants of the Dutch Hunger Winter of 1944-1945 provided compelling evidence. Individuals whose mothers experienced severe caloric restriction during early pregnancy were found to have distinct epigenetic marks on genes associated with metabolic regulation. Consequently, these individuals exhibited significantly higher rates of obesity, diabetes, and cardiovascular distress later in life, even if they were raised in an environment of nutritional abundance. This suggests that the physiological trauma of starvation had not only affected the mothers but had actively reprogrammed the epigenetic landscape of their unborn children, essentially hardwiring an expectation of scarcity into their cellular memory.",
+                questions: [
+                    {
+                        q: "Q1. Prior to the discovery of epigenetics, scientists broadly believed that...",
+                        options: [
+                            "A. external hardships endured by ancestors could alter the DNA sequence.",
+                            "B. a parent's life experiences had zero physiological bearing on their descendants.",
+                            "C. Mendelian genetics was insufficient to explain human inheritance."
+                        ],
+                        answer: 1,
+                        explanation: "✅ <b>正確！【否定意群替換】</b><br>文章：<b>Environmental factors experienced by parents... were deemed biologically irrelevant to their offspring's genetic inheritance.</b><br>選項：<b>a parent's life experiences had zero physiological bearing on their descendants.</b><br>解析：「biologically irrelevant (生物學上無關的)」被完美替換為「zero physiological bearing (零生理影響)」。"
+                    },
+                    {
+                        q: "Q2. The epigenetic process involves...",
+                        options: [
+                            "A. modifying the fundamental order of DNA base pairs.",
+                            "B. turning genes on or off through the addition of chemical compounds.",
+                            "C. removing methyl groups to prevent genetic diseases."
+                        ],
+                        answer: 1,
+                        explanation: "✅ <b>正確！【具體動作與意群】</b><br>文章：<b>determine whether a specific gene is expressed or silenced, without altering the underlying sequence</b><br>選項：<b>turning genes on or off through the addition of chemical compounds</b><br>解析：expressed or silenced (表現或沉默) = turning genes on or off (開啟或關閉)。且文章特別強調 without altering (不改變順序)，這直接排除了選項 A。"
+                    },
+                    {
+                        q: "Q3. What was a long-term consequence for the offspring of the Dutch Hunger Winter?",
+                        options: [
+                            "A. They struggled to survive in environments with abundant food.",
+                            "B. They possessed a genetic code that was entirely different from their mothers'.",
+                            "C. They demonstrated a greater susceptibility to metabolic disorders."
+                        ],
+                        answer: 2,
+                        explanation: "✅ <b>正確！【上下義轉換 (醫學術語)】</b><br>文章：<b>exhibited significantly higher rates of obesity, diabetes, and cardiovascular distress</b> (肥胖、糖尿病和心血管疾病發病率顯著升高)<br>選項：<b>demonstrated a greater susceptibility to metabolic disorders</b> (表現出對代謝紊亂的更大易感性)<br>解析：文章列舉了具體的疾病(下義詞)，選項將其高度總結為 metabolic disorders (代謝紊亂 - 上義詞)。exhibited higher rates = greater susceptibility。"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Passage 5: Biomimicry in Modern Architecture",
+                level: "難度：雅思真題級別 (Long)",
+                text: "As urbanization accelerates and the detriments of climate change become increasingly palpable, architects are under immense pressure to design buildings that minimize energy consumption. Traditional HVAC (heating, ventilation, and air conditioning) systems are notoriously energy-intensive, accounting for nearly 40% of global carbon emissions. In response, a revolutionary design philosophy known as biomimicry—drawing inspiration from nature's time-tested patterns and strategies—has gained significant traction.<br><br>The quintessential manifestation of this approach is the Eastgate Centre in Harare, Zimbabwe, designed by architect Mick Pearce. Eschewing conventional glass-block structures that function as massive greenhouses, Pearce observed the mounds constructed by Macrotermes michaelseni, a species of fungus-farming termites. Despite the extreme temperature fluctuations of the African savanna—which can swing from 40°C during the day to nearly freezing at night—the termites manage to maintain the internal temperature of their mounds at a constant 31°C, essential for cultivating their primary food source.<br><br>They achieve this through a labyrinth of meticulously engineered vents that open and close to regulate convection currents. Cold air is drawn in at the base, and as it warms, it rises and is expelled through a central chimney. The Eastgate Centre replicates this passive cooling system using a concrete facade with a high thermal mass and a series of automated fans and vents. The result is a commercial complex that utilizes a staggering 90% less energy than a conventionally cooled building of equivalent size, proving that nature holds profound blueprints for sustainable urban living.",
+                questions: [
+                    {
+                        q: "Q1. The primary motivation for adopting biomimicry in architecture is to...",
+                        options: [
+                            "A. create buildings that visually resemble natural structures like mounds.",
+                            "B. drastically reduce the ecological footprint of climate-control systems.",
+                            "C. replace all traditional HVAC systems with termite-based technology."
+                        ],
+                        answer: 1,
+                        explanation: "✅ <b>正確！【正反意群替換】</b><br>文章：<b>minimize energy consumption... Traditional HVAC systems are notoriously energy-intensive, accounting for nearly 40% of global carbon emissions.</b><br>選項：<b>drastically reduce the ecological footprint of climate-control systems.</b><br>解析：minimize energy consumption = drastically reduce the ecological footprint；HVAC systems = climate-control systems。選項 A (看起來像) 完全是對 biomimicry 的庸俗化誤解。"
+                    },
+                    {
+                        q: "Q2. How do the termites maintain a stable environment inside their mounds?",
+                        options: [
+                            "A. By manipulating airflow to create a consistent internal climate despite external extremes.",
+                            "B. By farming a specific fungus that generates heat during the freezing nights.",
+                            "C. By migrating to the central chimney during the hottest parts of the day."
+                        ],
+                        answer: 0,
+                        explanation: "✅ <b>正確！【複雜句結構梳理】</b><br>文章：<b>maintain the internal temperature... at a constant 31°C... through a labyrinth of meticulously engineered vents... to regulate convection currents.</b><br>選項：<b>manipulating airflow to create a consistent internal climate despite external extremes.</b><br>解析：regulate convection currents (調節對流) = manipulating airflow (操縱氣流)；constant temperature = consistent internal climate。選項 B 偷換了因果，真菌是食物，不是發熱源。"
+                    },
+                    {
+                        q: "Q3. The energy efficiency of the Eastgate Centre is attributed to...",
+                        options: [
+                            "A. its reliance on conventional glass-block facades to trap heat.",
+                            "B. the implementation of a passive temperature regulation mechanism mimicking insects.",
+                            "C. the fact that it is significantly smaller than a standard commercial complex."
+                        ],
+                        answer: 1,
+                        explanation: "✅ <b>正確！【抽象概念概括】</b><br>文章：<b>replicates this passive cooling system... utilizes a staggering 90% less energy</b><br>選項：<b>the implementation of a passive temperature regulation mechanism mimicking insects.</b><br>解析：replicates = mimicking (模仿)；cooling system = temperature regulation mechanism (溫度調節機制)；termites (白蟻) 被向上概括為 insects (昆蟲 - 上義詞)。選項 A 完全與文章相反 (eschewing conventional glass-block)."
+                    }
+                ]
+            }
+        ];
+
+        const app = document.getElementById('app');
+
+        passages.forEach((passage, pIndex) => {
+            const pContainer = document.createElement('div');
+            pContainer.className = 'passage-container';
+
+            const header = document.createElement('div');
+            header.className = 'passage-header';
+            header.innerHTML = `<span>${passage.title}</span> <span class="passage-level">${passage.level}</span>`;
+            
+            const textDiv = document.createElement('div');
+            textDiv.className = 'passage-text';
+            textDiv.innerHTML = passage.text;
+
+            const qArea = document.createElement('div');
+            qArea.className = 'questions-area';
+
+            passage.questions.forEach((qObj, qIndex) => {
+                const qBlock = document.createElement('div');
+                qBlock.className = 'question-block';
+
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerText = qObj.q;
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.className = 'feedback';
+
+                qObj.options.forEach((optText, optIndex) => {
+                    const optBtn = document.createElement('div');
+                    optBtn.className = 'option';
+                    optBtn.innerText = optText;
+
+                    optBtn.onclick = () => {
+                        // Disable all options in this question
+                        Array.from(optionsDiv.children).forEach(child => {
+                            child.classList.remove('correct', 'wrong');
+                            child.classList.add('disabled');
+                        });
+
+                        feedbackDiv.style.display = 'block';
+
+                        if (optIndex === qObj.answer) {
+                            optBtn.classList.add('correct');
+                            feedbackDiv.style.borderLeftColor = "var(--correct-color)";
+                            feedbackDiv.innerHTML = qObj.explanation;
+                        } else {
+                            optBtn.classList.add('wrong');
+                            optionsDiv.children[qObj.answer].classList.add('correct');
+                            feedbackDiv.style.borderLeftColor = "var(--wrong-color)";
+                            feedbackDiv.innerHTML = "❌ <b>定位錯誤或掉入陷阱！</b><br><br>" + qObj.explanation;
+                        }
+                    };
+                    optionsDiv.appendChild(optBtn);
+                });
+
+                qBlock.appendChild(qText);
+                qBlock.appendChild(optionsDiv);
+                qBlock.appendChild(feedbackDiv);
+                qArea.appendChild(qBlock);
+            });
+
+            pContainer.appendChild(header);
+            pContainer.appendChild(textDiv);
+            pContainer.appendChild(qArea);
+            app.appendChild(pContainer);
+        });
+    </script>
+</body>
+</html>
